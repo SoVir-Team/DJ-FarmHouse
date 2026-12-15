@@ -175,38 +175,29 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 /* ---------- letter ---------- */
 .letter{padding:0}
 .letter .pin-wrap{height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 20px;overflow:hidden;position:relative}
-/* the closed envelope: the card is locked inside, the envelope sways a little and asks to be opened */
-.env-hit{position:relative;width:min(80%,330px);cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:10px;transition:transform .35s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover) and (pointer:fine){.env-hit.live:hover{transform:scale(1.025)}}
+/* the envelope: a real one, with a 3D flap, a lining, a pocket in front and the card inside */
+.env-hit{position:relative;width:min(84%,340px);cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:12px;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.env-hit.live:hover{transform:scale(1.02)}}
 .env-hit.live:active{transform:scale(.97);transition-duration:.1s}
+.env{position:relative;width:100%;aspect-ratio:300/204;perspective:1000px}
 .env.idle{animation:bob 2.9s ease-in-out infinite}
 @keyframes bob{0%,60%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-9px) rotate(-1.6deg)}24%{transform:translateY(0) rotate(1.6deg)}36%{transform:translateY(-7px) rotate(-1.1deg)}48%{transform:translateY(0) rotate(.8deg)}}
-.env .flap{position:absolute;left:-1px;right:-1px;top:38%;height:34.4%;width:calc(100% + 2px);z-index:2;transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
-.seal-ring{position:absolute;left:50%;top:70%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(246,217,138,.85);z-index:4;pointer-events:none;animation:sealring 1.8s ease-out infinite}
+.env .back{position:absolute;inset:0;z-index:0;border-radius:3px;background:linear-gradient(#3d050b,#5a0a13);box-shadow:0 22px 38px rgba(0,0,0,.5)}
+.env .front{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.env .cardclip{position:absolute;inset:0;z-index:1;pointer-events:none;clip-path:inset(-900% -40% 3px -40%)}
+.env .flapbox{position:absolute;left:0;top:0;width:100%;height:54.9%;z-index:4;transform-origin:50% 0;transform-style:preserve-3d}
+.env .flapbox svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env .flapbox .fb{transform:rotateX(180deg)}
+#envSeal{transform-box:fill-box;transform-origin:center}
+.seal-ring{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;border:2px solid rgba(246,217,138,.85);z-index:5;pointer-events:none;animation:sealring 1.8s ease-out infinite}
 @keyframes sealring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2);opacity:0}}
+.env .mouth{position:absolute;left:50%;top:6%;width:0;height:0;z-index:6;pointer-events:none}
+.env .spk{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffeaa6;box-shadow:0 0 8px 2px rgba(255,210,90,.9);opacity:0}
 .open-prompt{margin:0;padding:11px 26px;border:1px solid rgba(246,217,138,.6);border-radius:999px;background:rgba(26,2,5,.6);color:#f6d98a;
   font:italic 500 20px/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;animation:promptglow 2.4s ease-in-out infinite;transition:opacity .4s ease,transform .4s ease}
 @keyframes promptglow{0%,100%{box-shadow:0 0 0 0 rgba(246,217,138,0)}50%{box-shadow:0 0 20px 2px rgba(246,217,138,.4)}}
 .open-prompt.gone{opacity:0;transform:translateY(8px);pointer-events:none}
-/* the treasure light */
-.treasure{position:absolute;left:50%;top:54%;width:0;height:0;z-index:6;pointer-events:none}
-.treasure .orb{position:absolute;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;opacity:0;transform:scale(.1);
-  background:radial-gradient(circle,#fff8d2 0%,#ffd966 22%,rgba(231,181,74,.55) 46%,rgba(231,181,74,0) 70%)}
-.treasure .rays{position:absolute;left:0;top:0;width:720px;height:720px;margin:-360px;border-radius:50%;opacity:0;transform:scale(.2);
-  background:repeating-conic-gradient(rgba(255,228,140,.6) 0 6deg,rgba(255,228,140,0) 6deg 18deg);
-  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);mask-image:radial-gradient(circle,#000 0,transparent 68%)}
-.treasure .spk{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffeaa6;box-shadow:0 0 9px 2px #ffd25a;opacity:0}
-.opening .orb{animation:orb 1.9s ease-out forwards}
-.opening .rays{animation:rays 2.3s ease-out forwards}
-@keyframes orb{0%{opacity:0;transform:scale(.1)}22%{opacity:1;transform:scale(1)}60%{opacity:.85;transform:scale(1.5)}100%{opacity:0;transform:scale(2.3)}}
-@keyframes rays{0%{opacity:0;transform:scale(.2) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.4) rotate(45deg)}}
-.flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 54%,rgba(255,226,140,.5),rgba(255,226,140,0) 62%)}
-.opening .flash{animation:flash 1.7s ease-out forwards}
-@keyframes flash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-.env{position:relative;width:min(80%,330px);margin:0 auto;aspect-ratio:1/1.12}
-.env .back{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:4px;background:#6e0a14 var(--brocade);background-size:30px 30px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.note{position:absolute;left:7%;right:7%;bottom:6%;min-height:86%;height:auto;z-index:1;background:linear-gradient(180deg,#fffaf0,#f4e8d2);border-radius:3px;
-  color:var(--ink);padding:26px 18px 16px;box-shadow:0 4px 16px rgba(0,0,0,.35);will-change:transform}
+.note{position:absolute;left:6%;width:88%;top:5%;z-index:1;background:linear-gradient(180deg,#fffaf0,#f4e8d2);border-radius:3px;color:var(--ink);padding:24px 16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.35);will-change:transform}
 .note::before{content:"";position:absolute;inset:6px;border:1px solid rgba(163,18,31,.25);pointer-events:none}
 .note .pin{position:absolute;top:-8px;left:12px;width:22px;height:22px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff6d0,#e7b54a 45%,#8a5410);box-shadow:0 3px 6px rgba(0,0,0,.4)}
@@ -214,7 +205,6 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 .note p{font-size:16px;line-height:1.45;margin:0 0 10px}
 .note .sig{font-family:var(--script);font-weight:700;font-size:clamp(26px,7.4vw,32px);color:var(--ruby);line-height:1.05;margin-top:4px}
 .note .sig span{display:block}
-.env .front{position:absolute;left:-1px;right:-1px;bottom:0;height:62%;z-index:2;width:calc(100% + 2px)}
 
 /* ---------- save the date ---------- */
 .std{padding:0}
@@ -389,21 +379,25 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
  <div class="pin-wrap" id="letterPin">
   <div class="env-hit live" id="envHit" role="button" tabindex="0" aria-label="Open the envelope to read your invitation">
    <div class="env idle" id="env">
-    <div class="back"></div>
-    <div class="note" id="note">
+    <div class="back" id="envBack"></div>
+    <div class="cardclip" id="cardClip">
+     <div class="note" id="note">
       <i class="pin"></i>
       <p class="dear">Dear family and friends</p>
       <p>With the blessings of Lord Ganesha, we cordially invite you &amp; your family to grace the auspicious occasion of our House Warming Ceremony.</p>
       <div class="sig"><span>Sudhindra &amp;</span><span>Kavitha Sudhindra</span></div>
+     </div>
     </div>
-    <svg class="flap" id="envFlap" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <svg class="front" viewBox="0 0 300 186" preserveAspectRatio="none" aria-hidden="true" id="envFront"></svg>
+    <svg class="front" id="envFront" viewBox="0 0 300 204" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="flapbox" id="envFlap" aria-hidden="true">
+     <svg class="ff" id="flapFront" viewBox="0 0 300 112" preserveAspectRatio="none"></svg>
+     <svg class="fb" id="flapBack" viewBox="0 0 300 112" preserveAspectRatio="none"></svg>
+    </div>
     <i class="seal-ring" id="sealRing"></i>
-    <div class="treasure" id="treasure" aria-hidden="true"><i class="rays"></i><i class="orb"></i></div>
+    <div class="mouth" id="mouth" aria-hidden="true"></div>
    </div>
   </div>
   <p class="open-prompt" id="openPrompt">Click here to open</p>
-  <div class="flash" id="flash" aria-hidden="true"></div>
  </div>
 </section>
 
@@ -652,18 +646,22 @@ Promise.all([
   v.innerHTML = `<rect width="480" height="16" fill="#5a0810"/><rect y="13" width="480" height="3" fill="url(#gGoldH)"/>${swags}`;
 }
 
-/* ---------- envelope front (brocade pocket) ---------- */
+/* ---------- envelope art: brocade pocket, brocade flap with the gold seal, a cream lining inside the flap ---------- */
 {
-  const f = $("#envFront");
-  f.innerHTML = `<defs><pattern id="bro" width="22" height="22" patternUnits="userSpaceOnUse">
+  const defs = `<defs><pattern id="bro" width="22" height="22" patternUnits="userSpaceOnUse">
   <rect width="22" height="22" fill="#7d0b16"/><g fill="#e7b54a" opacity=".5"><path d="M11 5 C13 8 13 9 11 11 C9 9 9 8 11 5Z"/><path d="M11 17 C9 14 9 13 11 11 C13 13 13 14 11 17Z"/><circle cx="0" cy="0" r="1.2"/><circle cx="22" cy="22" r="1.2"/><circle cx="22" cy="0" r="1.2"/><circle cx="0" cy="22" r="1.2"/></g></pattern>
-  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
-  <path d="M0 0 L150 92 L300 0 V186 H0Z" fill="url(#bro)"/><path d="M0 0 L150 92 L300 0 V186 H0Z" fill="url(#shade)"/>
-  <path d="M0 0 L150 92 L300 0" fill="none" stroke="url(#gGoldH)" stroke-width="4"/>
-  <path d="M6 8 L150 96 L294 8" fill="none" stroke="#f6d98a" stroke-width="1" stroke-dasharray="3 3"/>
-  ${Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = t * 300, y = (t < .5 ? t * 2 : (1 - t) * 2) * 92; return `<circle cx="${x}" cy="${y}" r="3" fill="url(#gGold)"/>`; }).join("")}
-  <circle cx="150" cy="96" r="11" fill="url(#gGold)" stroke="#6b3e08"/><text x="150" y="100.5" text-anchor="middle" font-family="Gilda Display,serif" font-size="11" fill="#6b0a12">S&amp;K</text>`;
-  $("#envFlap").innerHTML = `<path d="M0 0 L150 92 L300 0Z" fill="url(#bro)"/><path d="M0 0 L150 92 L300 0Z" fill="url(#shade)"/>`;
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="lin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ecd0"/><stop offset="1" stop-color="#e9d3a2"/></linearGradient></defs>`;
+  const V = "M0 0 L150 112 L300 0";
+  $("#envFront").innerHTML = defs + `<path d="${V} V204 H0Z" fill="url(#bro)"/><path d="${V} V204 H0Z" fill="url(#shade)"/>
+  <path d="${V}" fill="none" stroke="url(#gGoldH)" stroke-width="3"/><path d="M6 6 L150 106 L294 6" fill="none" stroke="#f6d98a" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"/>
+  <rect x="1" y="1" width="298" height="202" rx="3" fill="none" stroke="#e7b54a" stroke-opacity=".55" stroke-width="1"/>`;
+  $("#flapFront").innerHTML = `<path d="M0 0 L150 112 L300 0Z" fill="url(#bro)"/><path d="M0 0 L150 112 L300 0Z" fill="url(#shade)"/>
+  <path d="M0 0 L150 112 L300 0" fill="none" stroke="url(#gGoldH)" stroke-width="3.2"/><path d="M8 3 L150 100 L292 3" fill="none" stroke="#f6d98a" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"/>
+  <g id="envSeal"><circle cx="150" cy="100" r="14" fill="url(#gGold)" stroke="#6b3e08"/><circle cx="150" cy="100" r="10.5" fill="none" stroke="#6b3e08" stroke-opacity=".45" stroke-width=".8"/><text x="150" y="104" text-anchor="middle" font-family="Gilda Display,serif" font-size="10.5" fill="#6b0a12">S&amp;K</text></g>`;
+  /* drawn point-up: the flap is turned over about its top edge, so once open its wide base lies on the envelope and the point faces the sky */
+  $("#flapBack").innerHTML = `<path d="M0 112 L150 0 L300 112Z" fill="url(#lin)"/>
+  <path d="M14 107 L150 14 L286 107" fill="none" stroke="#c99a35" stroke-width="1" opacity=".8"/><path d="M0 112 L150 0 L300 112" fill="none" stroke="#c99a35" stroke-width="2"/>`;
 }
 
 /* ---------- calendar ---------- */
@@ -942,63 +940,86 @@ function pinCue(trigger, px, text) {
     onUpdate: self => { if (self.progress > .06 && self.progress < .96) { h.classList.remove("show"); idle(); } else if (self.progress >= .96) hide(); } });
 }
 
-/* ---------- the envelope: tap it, golden light bursts out, the whole card comes forward on one screen ---------- */
+/* ---------- the envelope: tap it, the seal glows, the flap swings open, the card slides up out of it and settles ---------- */
 {
-  const hit = $("#envHit"), env = $("#env"), note = $("#note"), prompt = $("#openPrompt"), wrap = $("#letterPin"), tre = $("#treasure");
+  const $id = id => document.getElementById(id);
+  const hit = $id("envHit"), env = $id("env"), note = $id("note"), clip = $id("cardClip"), prompt = $id("openPrompt"),
+        wrap = $id("letterPin"), flap = $id("envFlap"), back = $id("envBack"), front = $id("envFront"), mouth = $id("mouth");
   prompt.textContent = matchMedia("(hover: none)").matches ? "Tap here to open" : "Click here to open";
-  let opened = false, closedY = 0, scaled = 0, cs = .58;
-  const D = ms => reduce ? 0 : ms;
-  // lock the card inside: shrink it and sit it low, so that all of it is hidden behind the flap and the pocket
-  const lock = () => {
-    if (opened) return;
-    note.style.transform = "none";
-    const eh = env.offsetHeight, nh = note.offsetHeight;
-    cs = Math.min(.58, .5 * eh / nh); scaled = nh * cs;
-    closedY = (.41 * eh + scaled / 2) - (eh - .06 * eh - nh / 2);
-    note.style.transform = `translateY(${closedY}px) scale(${cs})`;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const go = (el, kf, o) => el.animate(kf, Object.assign({ fill: "forwards" }, o));
+  const fit = () => {
+    const nr = note.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    return Math.min(1.18, wr.height * .86 / nr.height, (wr.width - 28) / nr.width);
   };
-  lock(); addEventListener("resize", lock); document.fonts && document.fonts.ready.then(lock);
-  const open = () => {
+  // the transform that puts the whole card in the middle of this screen: measured fresh, from the card as it is now
+  const centred = base => {
+    const keep = note.style.transform; note.style.transform = base ? `translateY(${base}px)` : "none";
+    const nr = note.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); note.style.transform = keep;
+    const sc = Math.min(1.18, wr.height * .86 / nr.height, (wr.width - 28) / nr.width);
+    const dx = wr.left + wr.width / 2 - (nr.left + nr.width / 2), dy = wr.top + wr.height / 2 - (nr.top + nr.height / 2);
+    return `translate(${dx}px,${dy + base}px) scale(${sc})`;
+  };
+  let opened = false;
+  const open = async () => {
     if (opened) return; opened = true;
     hit.classList.remove("live"); hit.removeAttribute("tabindex"); hit.setAttribute("aria-disabled", "true");
-    env.classList.remove("idle"); $("#sealRing").remove(); prompt.classList.add("gone");
-    // where the whole card should end up: the middle of this screen, as large as fits
-    const hold = note.style.transform; note.style.transform = "none";
-    const nr = note.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); note.style.transform = hold;
-    const s = Math.min(1.2, wr.height * .86 / nr.height, (wr.width - 28) / nr.width);
-    const tx = wr.left + wr.width / 2 - (nr.left + nr.width / 2), ty = wr.top + wr.height / 2 - (nr.top + nr.height / 2);
-    const out = `translateY(${closedY - scaled * .95}px) scale(${cs})`, full = `translate(${tx}px,${ty}px) scale(${s})`;
-    wrap.classList.add("opening");
-    // sparkles thrown out of the envelope
-    if (!reduce) for (let i = 0; i < 28; i++) {
-      const el = document.createElement("i"); el.className = "spk"; tre.appendChild(el);
-      const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 190, sc = .6 + Math.random() * 1.1;
-      el.animate([{ opacity: 0, transform: "translate(0,0) scale(.3)" }, { opacity: 1, offset: .2 },
-        { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist - 40}px) scale(${sc})` }],
-        { duration: 1300 + Math.random() * 700, delay: 120 + Math.random() * 300, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" });
+    $id("sealRing").remove(); prompt.classList.add("gone");
+    const cur = getComputedStyle(env).transform;
+    env.classList.remove("idle");
+
+    if (reduce) {                                   // no motion: the card simply appears, whole
+      [back, front, flap].forEach(el => el.style.display = "none");
+      clip.style.clipPath = "none"; clip.style.zIndex = 8;
+      const wr = wrap.getBoundingClientRect(), nr = note.getBoundingClientRect(), s = fit();
+      note.style.transform = `translate(${wr.left + wr.width / 2 - (nr.left + nr.width / 2)}px,${wr.top + wr.height / 2 - (nr.top + nr.height / 2)}px) scale(${s})`;
+      return cueAfter();
     }
-    const flap = $("#envFlap"), fade = [env.querySelector(".back"), $("#envFront"), flap];
-    flap.animate([{ transform: "scaleY(0)", opacity: 0 }], { duration: D(450), easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" });
-    // 1) the card rises out of the envelope
-    const a1 = note.animate([{ transform: out }], { duration: D(800), delay: D(350), easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
-    a1.finished.then(() => {
-      note.style.transform = out; a1.cancel(); note.style.zIndex = 3;
-      // 2) it comes forward and settles in the middle; the envelope sinks away
-      fade.forEach(el => el.animate([{ transform: "translateY(40%)", opacity: 0 }], { duration: D(900), easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards" }));
-      const a2 = note.animate([{ transform: full }], { duration: D(1000), easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" });
-      return a2.finished.then(() => { note.style.transform = full; a2.cancel(); });
-    }).then(() => {
-      wrap.classList.remove("opening");
-      // one gentle pointer to carry on down the page
-      const h = $("#hint"), t = $("#hintText"); if (!h || !t) return;
-      setTimeout(() => {
-        if (Math.abs(scrollY - y0) > 40) return;
-        t.textContent = "Scroll down to continue"; h.classList.add("show");
-        const off = () => { if (Math.abs(scrollY - y0) > 40) { h.classList.remove("show"); removeEventListener("scroll", off); } };
-        addEventListener("scroll", off, { passive: true });
-      }, 900);
-    });
-    const y0 = scrollY;
+    if (cur && cur !== "none") await go(env, [{ transform: cur }, { transform: "none" }], { duration: 200, easing: "ease-out" }).finished;
+
+    const eh = env.offsetHeight, nh = note.offsetHeight, E = env.getBoundingClientRect().top, wr = wrap.getBoundingClientRect();
+    const R = .05 * eh + nh + 12;                                   // how far the card travels to clear the pocket
+    const P = Math.max(0, wr.top + 26 + nh + 12 - E);               // the envelope settles down a touch to give it room
+    const seal = $id("envSeal");
+
+    // 1. the seal wakes
+    go(seal, [{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 320, easing: "ease-in-out" });
+    await wait(300);
+    // 2. the flap swings open; a warm light rises from inside
+    go(flap, [{ transform: "rotateX(0deg)" }, { transform: "rotateX(-180deg)" }], { duration: 1000, easing: "cubic-bezier(.45,0,.2,1)" });
+    setTimeout(() => { flap.style.zIndex = 0; }, 500);
+    setTimeout(() => { $id("flapFront").style.visibility = "hidden"; }, 480);   // the outside of the flap is never seen once it is open: no dark shape left on top
+    await wait(950);
+    // 3. the card slides up out of the envelope, in one long smooth movement
+    const slide = { duration: 1900, easing: "cubic-bezier(.4,0,.2,1)" };
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement("i"); el.className = "spk"; mouth.appendChild(el);
+      const x = (Math.random() - .5) * 150, y = -(70 + Math.random() * 190);
+      go(el, [{ opacity: 0, transform: "translate(0,0) scale(.4)" }, { opacity: 1, offset: .25 }, { opacity: 0, transform: `translate(${x}px,${y}px) scale(${.6 + Math.random()})` }],
+        { duration: 1700 + Math.random() * 900, delay: Math.random() * 600, easing: "cubic-bezier(.2,.7,.3,1)" });
+    }
+    go(env, [{ transform: "none" }, { transform: `translateY(${P}px)` }], slide);
+    await go(note, [{ transform: "translateY(0)" }, { transform: `translateY(${-R}px)` }], slide).finished;
+    note.style.transform = `translateY(${-R}px)`;
+    // 4. the card comes forward to the middle of the screen; the envelope fades away behind it
+    clip.style.clipPath = "none"; clip.style.zIndex = 8;
+    [back, front, flap].forEach(el => go(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 800, easing: "ease-in" }));
+    let full = centred(-R);
+    await go(note, [{ transform: `translateY(${-R}px)` }, { transform: full }], { duration: 1200, easing: "cubic-bezier(.22,1,.36,1)" }).finished;
+    note.style.transform = full;
+    // make sure it really sits in the middle of the screen (the page may have moved while it travelled)
+    full = centred(0); note.style.transform = full;
+    addEventListener("resize", () => { full = centred(0); note.style.transform = full; });
+    cueAfter();
+  };
+  const cueAfter = () => {
+    const h = $("#hint"), t = $("#hintText"), y0 = scrollY; if (!h || !t) return;
+    setTimeout(() => {
+      if (Math.abs(scrollY - y0) > 40) return;
+      t.textContent = "Scroll down to continue"; h.classList.add("show");
+      const off = () => { if (Math.abs(scrollY - y0) > 40) { h.classList.remove("show"); removeEventListener("scroll", off); } };
+      addEventListener("scroll", off, { passive: true });
+    }, 900);
   };
   hit.addEventListener("click", open);
   hit.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
