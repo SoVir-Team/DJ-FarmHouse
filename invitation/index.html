@@ -174,9 +174,35 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 
 /* ---------- letter ---------- */
 .letter{padding:0}
-.letter .pin-wrap{height:100svh;min-height:520px;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 7svh;overflow:hidden}
-.env.open .note{transform:translateY(-60%) scale(1.04);z-index:3}
-.env.open{margin-top:52%}
+.letter .pin-wrap{height:100svh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:0 20px;overflow:hidden;position:relative}
+/* the closed envelope: the card is locked inside, the envelope sways a little and asks to be opened */
+.env-hit{position:relative;width:min(80%,330px);cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:10px;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.env-hit.live:hover{transform:scale(1.025)}}
+.env-hit.live:active{transform:scale(.97);transition-duration:.1s}
+.env.idle{animation:bob 2.9s ease-in-out infinite}
+@keyframes bob{0%,60%,100%{transform:translateY(0) rotate(0)}12%{transform:translateY(-9px) rotate(-1.6deg)}24%{transform:translateY(0) rotate(1.6deg)}36%{transform:translateY(-7px) rotate(-1.1deg)}48%{transform:translateY(0) rotate(.8deg)}}
+.env .flap{position:absolute;left:-1px;right:-1px;top:38%;height:34.4%;width:calc(100% + 2px);z-index:2;transform-origin:50% 0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.seal-ring{position:absolute;left:50%;top:70%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(246,217,138,.85);z-index:4;pointer-events:none;animation:sealring 1.8s ease-out infinite}
+@keyframes sealring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2);opacity:0}}
+.open-prompt{margin:0;padding:11px 26px;border:1px solid rgba(246,217,138,.6);border-radius:999px;background:rgba(26,2,5,.6);color:#f6d98a;
+  font:italic 500 20px/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;animation:promptglow 2.4s ease-in-out infinite;transition:opacity .4s ease,transform .4s ease}
+@keyframes promptglow{0%,100%{box-shadow:0 0 0 0 rgba(246,217,138,0)}50%{box-shadow:0 0 20px 2px rgba(246,217,138,.4)}}
+.open-prompt.gone{opacity:0;transform:translateY(8px);pointer-events:none}
+/* the treasure light */
+.treasure{position:absolute;left:50%;top:54%;width:0;height:0;z-index:6;pointer-events:none}
+.treasure .orb{position:absolute;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;opacity:0;transform:scale(.1);
+  background:radial-gradient(circle,#fff8d2 0%,#ffd966 22%,rgba(231,181,74,.55) 46%,rgba(231,181,74,0) 70%)}
+.treasure .rays{position:absolute;left:0;top:0;width:720px;height:720px;margin:-360px;border-radius:50%;opacity:0;transform:scale(.2);
+  background:repeating-conic-gradient(rgba(255,228,140,.6) 0 6deg,rgba(255,228,140,0) 6deg 18deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 68%);mask-image:radial-gradient(circle,#000 0,transparent 68%)}
+.treasure .spk{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#ffeaa6;box-shadow:0 0 9px 2px #ffd25a;opacity:0}
+.opening .orb{animation:orb 1.9s ease-out forwards}
+.opening .rays{animation:rays 2.3s ease-out forwards}
+@keyframes orb{0%{opacity:0;transform:scale(.1)}22%{opacity:1;transform:scale(1)}60%{opacity:.85;transform:scale(1.5)}100%{opacity:0;transform:scale(2.3)}}
+@keyframes rays{0%{opacity:0;transform:scale(.2) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.4) rotate(45deg)}}
+.flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 54%,rgba(255,226,140,.5),rgba(255,226,140,0) 62%)}
+.opening .flash{animation:flash 1.7s ease-out forwards}
+@keyframes flash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
 .env{position:relative;width:min(80%,330px);margin:0 auto;aspect-ratio:1/1.12}
 .env .back{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:4px;background:#6e0a14 var(--brocade);background-size:30px 30px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .note{position:absolute;left:7%;right:7%;bottom:6%;min-height:86%;height:auto;z-index:1;background:linear-gradient(180deg,#fffaf0,#f4e8d2);border-radius:3px;
@@ -290,7 +316,7 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 
 @media (prefers-reduced-motion:reduce){
   .rv,.wipe{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .diya,.garland,.chand,.flame,.beam,.ganesha,.hosts,.hint .thread b,.floor::after,#cover .pulse{animation:none!important}
+  .diya,.garland,.chand,.flame,.beam,.ganesha,.hosts,.hint .thread b,.floor::after,#cover .pulse,.env.idle,.seal-ring,.open-prompt{animation:none!important}
   .arch img{transform:none!important}
 }
 </style>
@@ -361,7 +387,8 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 <!-- ================= LETTER ================= -->
 <section class="sec silk letter" id="letter">
  <div class="pin-wrap" id="letterPin">
-  <div class="env">
+  <div class="env-hit live" id="envHit" role="button" tabindex="0" aria-label="Open the envelope to read your invitation">
+   <div class="env idle" id="env">
     <div class="back"></div>
     <div class="note" id="note">
       <i class="pin"></i>
@@ -369,8 +396,14 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
       <p>With the blessings of Lord Ganesha, we cordially invite you &amp; your family to grace the auspicious occasion of our House Warming Ceremony.</p>
       <div class="sig"><span>Sudhindra &amp;</span><span>Kavitha Sudhindra</span></div>
     </div>
+    <svg class="flap" id="envFlap" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"></svg>
     <svg class="front" viewBox="0 0 300 186" preserveAspectRatio="none" aria-hidden="true" id="envFront"></svg>
+    <i class="seal-ring" id="sealRing"></i>
+    <div class="treasure" id="treasure" aria-hidden="true"><i class="rays"></i><i class="orb"></i></div>
+   </div>
   </div>
+  <p class="open-prompt" id="openPrompt">Click here to open</p>
+  <div class="flash" id="flash" aria-hidden="true"></div>
  </div>
 </section>
 
@@ -630,6 +663,7 @@ Promise.all([
   <path d="M6 8 L150 96 L294 8" fill="none" stroke="#f6d98a" stroke-width="1" stroke-dasharray="3 3"/>
   ${Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = t * 300, y = (t < .5 ? t * 2 : (1 - t) * 2) * 92; return `<circle cx="${x}" cy="${y}" r="3" fill="url(#gGold)"/>`; }).join("")}
   <circle cx="150" cy="96" r="11" fill="url(#gGold)" stroke="#6b3e08"/><text x="150" y="100.5" text-anchor="middle" font-family="Gilda Display,serif" font-size="11" fill="#6b0a12">S&amp;K</text>`;
+  $("#envFlap").innerHTML = `<path d="M0 0 L150 92 L300 0Z" fill="url(#bro)"/><path d="M0 0 L150 92 L300 0Z" fill="url(#shade)"/>`;
 }
 
 /* ---------- calendar ---------- */
@@ -741,7 +775,6 @@ const ring = `<svg class="ring" viewBox="0 0 48 42"><path pathLength="1" d="M5 2
 const hasGsap = !!(window.gsap && window.ScrollTrigger);
 let lenis = null;
 if (hasGsap) gsap.registerPlugin(ScrollTrigger);
-if (!hasGsap || reduce) $(".env").classList.add("open");   /* no motion: show the card already out */
 
 /* ---------- dust + petals in the stage ---------- */
 {
@@ -909,6 +942,68 @@ function pinCue(trigger, px, text) {
     onUpdate: self => { if (self.progress > .06 && self.progress < .96) { h.classList.remove("show"); idle(); } else if (self.progress >= .96) hide(); } });
 }
 
+/* ---------- the envelope: tap it, golden light bursts out, the whole card comes forward on one screen ---------- */
+{
+  const hit = $("#envHit"), env = $("#env"), note = $("#note"), prompt = $("#openPrompt"), wrap = $("#letterPin"), tre = $("#treasure");
+  prompt.textContent = matchMedia("(hover: none)").matches ? "Tap here to open" : "Click here to open";
+  let opened = false, closedY = 0, scaled = 0, cs = .58;
+  const D = ms => reduce ? 0 : ms;
+  // lock the card inside: shrink it and sit it low, so that all of it is hidden behind the flap and the pocket
+  const lock = () => {
+    if (opened) return;
+    note.style.transform = "none";
+    const eh = env.offsetHeight, nh = note.offsetHeight;
+    cs = Math.min(.58, .5 * eh / nh); scaled = nh * cs;
+    closedY = (.41 * eh + scaled / 2) - (eh - .06 * eh - nh / 2);
+    note.style.transform = `translateY(${closedY}px) scale(${cs})`;
+  };
+  lock(); addEventListener("resize", lock); document.fonts && document.fonts.ready.then(lock);
+  const open = () => {
+    if (opened) return; opened = true;
+    hit.classList.remove("live"); hit.removeAttribute("tabindex"); hit.setAttribute("aria-disabled", "true");
+    env.classList.remove("idle"); $("#sealRing").remove(); prompt.classList.add("gone");
+    // where the whole card should end up: the middle of this screen, as large as fits
+    const hold = note.style.transform; note.style.transform = "none";
+    const nr = note.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); note.style.transform = hold;
+    const s = Math.min(1.2, wr.height * .86 / nr.height, (wr.width - 28) / nr.width);
+    const tx = wr.left + wr.width / 2 - (nr.left + nr.width / 2), ty = wr.top + wr.height / 2 - (nr.top + nr.height / 2);
+    const out = `translateY(${closedY - scaled * .95}px) scale(${cs})`, full = `translate(${tx}px,${ty}px) scale(${s})`;
+    wrap.classList.add("opening");
+    // sparkles thrown out of the envelope
+    if (!reduce) for (let i = 0; i < 28; i++) {
+      const el = document.createElement("i"); el.className = "spk"; tre.appendChild(el);
+      const ang = Math.random() * Math.PI * 2, dist = 90 + Math.random() * 190, sc = .6 + Math.random() * 1.1;
+      el.animate([{ opacity: 0, transform: "translate(0,0) scale(.3)" }, { opacity: 1, offset: .2 },
+        { opacity: 0, transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist - 40}px) scale(${sc})` }],
+        { duration: 1300 + Math.random() * 700, delay: 120 + Math.random() * 300, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" });
+    }
+    const flap = $("#envFlap"), fade = [env.querySelector(".back"), $("#envFront"), flap];
+    flap.animate([{ transform: "scaleY(0)", opacity: 0 }], { duration: D(450), easing: "cubic-bezier(.23,1,.32,1)", fill: "forwards" });
+    // 1) the card rises out of the envelope
+    const a1 = note.animate([{ transform: out }], { duration: D(800), delay: D(350), easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+    a1.finished.then(() => {
+      note.style.transform = out; a1.cancel(); note.style.zIndex = 3;
+      // 2) it comes forward and settles in the middle; the envelope sinks away
+      fade.forEach(el => el.animate([{ transform: "translateY(40%)", opacity: 0 }], { duration: D(900), easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards" }));
+      const a2 = note.animate([{ transform: full }], { duration: D(1000), easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" });
+      return a2.finished.then(() => { note.style.transform = full; a2.cancel(); });
+    }).then(() => {
+      wrap.classList.remove("opening");
+      // one gentle pointer to carry on down the page
+      const h = $("#hint"), t = $("#hintText"); if (!h || !t) return;
+      setTimeout(() => {
+        if (Math.abs(scrollY - y0) > 40) return;
+        t.textContent = "Scroll down to continue"; h.classList.add("show");
+        const off = () => { if (Math.abs(scrollY - y0) > 40) { h.classList.remove("show"); removeEventListener("scroll", off); } };
+        addEventListener("scroll", off, { passive: true });
+      }, 900);
+    });
+    const y0 = scrollY;
+  };
+  hit.addEventListener("click", open);
+  hit.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+}
+
 /* ---------- scroll ---------- */
 if (hasGsap && !reduce) {
   if (window.Lenis) {
@@ -918,17 +1013,6 @@ if (hasGsap && !reduce) {
     gsap.ticker.lagSmoothing(0);
     lenis.stop();
   }
-
-  /* letter: the note slides up out of the envelope */
-  /* pinned: 1) card slides fully out  2) it comes forward and grows, the envelope sinks away  3) hold to read */
-  const lt = gsap.timeline({ defaults: { ease: "none" },
-    scrollTrigger: { trigger: "#letterPin", start: "top top", end: "+=1900", pin: true, scrub: .7 } });
-  lt.fromTo("#note", { yPercent: 0 }, { yPercent: -64, duration: 1.2, ease: "power1.inOut" })
-    .set("#note", { zIndex: 3 })
-    .to("#note", { yPercent: -50, scale: () => Math.min(1.22, (innerHeight * .86) / $("#note").offsetHeight),
-       transformOrigin: "50% 100%", duration: 1, ease: "power2.out" })
-    .to([".env .back", "#envFront"], { yPercent: 40, opacity: 0, duration: .9, ease: "power2.in" }, "<")
-    .to({}, { duration: 1.3 });
 
   /* save the date: pinned desk calendar, pages flip month by month */
   const pgs = $$(".pg"), rings = $$(".ring path");
@@ -942,7 +1026,6 @@ if (hasGsap && !reduce) {
   cal.to(rings[1], { strokeDashoffset: 0, duration: .9, ease: "power1.inOut" }, 5.8)
      .to({}, { duration: .6 });
 
-  pinCue("#letterPin", 1900, "Keep scrolling to open the letter");
   pinCue("#calPin", 2200, "Scroll to turn the pages");
 
   /* where: the arch picture settles in */
