@@ -1,0 +1,6 @@
+# Upload only the site in invitation/ (plus vercel.json)
+/*
+!/vercel.json
+!/invitation
+invitation/husband-c.webp
+invitation/wife-c.webp
