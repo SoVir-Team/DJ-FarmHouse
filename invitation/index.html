@@ -848,7 +848,7 @@ function playIntro() {
   const lines = $$(".intro .wipe");
   if (!hasGsap || reduce) {
     $$(".curtain").forEach(c => c.style.transform = `translateX(${c.classList.contains("l") ? -88 : 88}%)`);
-    lines.forEach(l => l.classList.add("is-in")); showHint(); return;
+    lines.forEach(l => l.classList.add("is-in")); showHint(); startHosts(); return;
   }
   const tl = gsap.timeline({ delay: .35 });
   tl.to(".curtain.l", { xPercent: -86, duration: 2.8, ease: "power3.inOut" }, 0)
@@ -866,11 +866,18 @@ function playIntro() {
 /* ---------- hosts: the bow clip plays (looped) only while page one is on screen ---------- */
 function startHosts() {
   const v = $("#hosts video");
-  if (!v || reduce) return;                       // reduced motion: the poster frame stays, standing in namaste
-  const io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-  }, { threshold: .15 });
+  if (!v) return;
+  // The bow is a small, gentle loop, so it plays even when the device asks for reduced motion
+  // (many Windows PCs report that when "animation effects" are off, which left only the still poster).
+  let want = true;
+  const tryPlay = () => { if (!want || !v.paused) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  const io = new IntersectionObserver(([e]) => { want = e.isIntersecting; if (want) tryPlay(); else v.pause(); }, { threshold: .15 });
   io.observe($(".intro"));
+  // if the browser refused to start it, try again when it has data and on the first touch, scroll or key
+  ["loadeddata", "canplay", "stalled", "suspend"].forEach(ev => v.addEventListener(ev, tryPlay));
+  ["pointerdown", "touchstart", "scroll", "keydown", "wheel"].forEach(ev => addEventListener(ev, tryPlay, { once: true, passive: true }));
+  v.load && v.readyState < 2 && v.load();
+  tryPlay();
 }
 
 /* ---------- "scroll down" hint: shown once the intro has played, gone after the first scroll ---------- */
