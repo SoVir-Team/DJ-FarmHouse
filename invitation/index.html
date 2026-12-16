@@ -1244,5 +1244,66 @@ if (hasGsap && !reduce) {
   });
 })();
 </script>
+
+<!-- ================= background music ================= -->
+<audio id="song" src="song.m4a" loop preload="auto"></audio>
+<button id="music" type="button" hidden aria-label="Turn music off" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path class="slash" d="M4 3l17 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+</button>
+<style>
+#music{position:fixed;z-index:60;right:calc(10px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom));width:38px;height:38px;padding:9px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  color:#f6d98a;background:rgba(42,4,8,.78);border:1px solid rgba(217,166,46,.6);box-shadow:0 4px 14px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;transition:transform .12s ease,opacity .3s ease}
+#music[hidden]{display:none}
+#music:active{transform:scale(.94)}
+#music:focus-visible{outline:2px solid #ffe7a6;outline-offset:3px}
+#music svg{display:block;width:100%;height:100%}
+#music .slash{opacity:0}
+#music[aria-pressed="false"] .slash{opacity:1}
+</style>
+<script>
+(() => {
+  const a = document.getElementById("song"), b = document.getElementById("music");
+  let opened = false, on = true, fadeFrom = 0;
+  const MAX = .7, IN = 2, OUT = 3;
+  // fades in when it starts, and dips softly at the end of the loop so the restart is not a jump
+  const level = () => {
+    if (a.paused || !a.duration) return;
+    const t = a.currentTime, since = (performance.now() - fadeFrom) / 1000;
+    const k = Math.min(1, since / IN, t / IN + .08, (a.duration - t) / OUT + .08);
+    a.volume = Math.max(0, Math.min(MAX, MAX * k));
+  };
+  setInterval(level, 100);
+  const play = () => {
+    if (!opened || !on || document.hidden || !a.paused) return;
+    fadeFrom = performance.now();
+    try { a.volume = 0; } catch (e) {}
+    const p = a.play(); if (p && p.catch) p.catch(() => {});
+  };
+  // opening the invitation (the glitter tap) is what starts the music
+  const cover = document.getElementById("cover");
+  const open = e => {
+    if (!opened) {
+      if (cover && !(cover.contains(e.target))) return;
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      opened = true; b.hidden = false;
+    }
+    if (!b.contains(e.target)) play();
+  };
+  // browsers count different events as "the user tapped", so try on each
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, open, true));
+  b.addEventListener("click", () => {
+    on = !on;
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", on ? "Turn music off" : "Turn music on");
+    if (on) play(); else a.pause();
+  });
+  a.addEventListener("ended", () => { a.currentTime = 0; play(); });
+  // pause when the guest leaves, carry on where it stopped when they come back
+  document.addEventListener("visibilitychange", () => { if (document.hidden) a.pause(); else play(); });
+  addEventListener("pagehide", () => a.pause());
+  addEventListener("pageshow", play);
+  addEventListener("focus", play);
+})();
+</script>
 </body>
 </html>
