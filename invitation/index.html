@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#2a0307">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gilda+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -23,10 +23,10 @@
   --gold:#e7b54a; --gold-hi:#f6d98a; --gold-lo:#a8701c;
   --emerald:#0f4a2e; --lotus:#f08db0; --leaf:#4e9a2e;
   --cream:#f7eedd; --paper:#f3e6cf; --ink:#3b0710;
-  --script:"Corinthia","Snell Roundhand",cursive;
-  --serif:"Cormorant Garamond",Garamond,serif;
-  --disp:"Gilda Display",Didot,serif;
-  --sans:"Albert Sans",system-ui,sans-serif;
+  --script:"Lora",Georgia,serif;
+  --serif:"Lora",Georgia,serif;
+  --disp:"Lora",Georgia,serif;
+  --sans:"Lora",Georgia,serif;
   --wipe:cubic-bezier(.45,.05,.3,1);
   --ease:cubic-bezier(.22,1,.36,1);
   --col:min(100vw,480px);
@@ -39,7 +39,7 @@ html{-webkit-text-size-adjust:100%;background:var(--night)}
 html.locked,html.locked body{overflow:hidden;height:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;color:var(--cream);font:17px/1.55 var(--serif);overflow-x:clip;-webkit-tap-highlight-color:transparent;
+body{margin:0;color:var(--cream);font:16px/1.6 var(--serif);overflow-x:clip;-webkit-tap-highlight-color:transparent;
   background:
    radial-gradient(60% 50% at 50% 30%,rgba(142,15,22,.35),transparent 70%),
    linear-gradient(90deg,#160103,#2a0408 30%,#2a0408 70%,#160103);
@@ -123,7 +123,7 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 .hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,12px);opacity:0;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 22px 8px;white-space:nowrap;border-radius:999px;
   background:rgba(26,2,5,.82);border:1px solid rgba(246,217,138,.5);color:#f6d98a;
-  font:italic 500 16px/1.15 "Cormorant Garamond",serif;letter-spacing:.02em;
+  font:italic 500 16px/1.15 "Lora",serif;letter-spacing:.02em;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4);
   transition:opacity .5s ease,transform .5s cubic-bezier(.23,1,.32,1)}
 .hint.show{opacity:1;transform:translate(-50%,0)}
@@ -194,7 +194,7 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 .env .mouth{position:absolute;left:50%;top:6%;width:0;height:0;z-index:6;pointer-events:none}
 .env .spk{position:absolute;left:0;top:0;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffeaa6;box-shadow:0 0 8px 2px rgba(255,210,90,.9);opacity:0}
 .open-prompt{margin:0;padding:11px 26px;border:1px solid rgba(246,217,138,.6);border-radius:999px;background:rgba(26,2,5,.6);color:#f6d98a;
-  font:italic 500 20px/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;animation:promptglow 2.4s ease-in-out infinite;transition:opacity .4s ease,transform .4s ease}
+  font:italic 500 20px/1.2 "Lora",serif;letter-spacing:.02em;animation:promptglow 2.4s ease-in-out infinite;transition:opacity .4s ease,transform .4s ease}
 @keyframes promptglow{0%,100%{box-shadow:0 0 0 0 rgba(246,217,138,0)}50%{box-shadow:0 0 20px 2px rgba(246,217,138,.4)}}
 .open-prompt.gone{opacity:0;transform:translateY(8px);pointer-events:none}
 .note{position:absolute;left:6%;width:88%;top:5%;z-index:1;background:linear-gradient(180deg,#fffaf0,#f4e8d2);border-radius:3px;color:var(--ink);padding:24px 16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.35);will-change:transform}
@@ -316,8 +316,15 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
 .copy .inv{margin:7px 0 6px}
 .intro .dates{margin-top:6px}
 .rev{position:relative}
-.rev-hint{font:italic 600 15px/1.2 "Cormorant Garamond",serif;color:#ffe7a6;letter-spacing:.03em;margin:0 0 9px;animation:hintp 2.4s ease-in-out infinite;transition:opacity .35s}
+.rev-hint{font:italic 600 15px/1.2 "Lora",serif;color:#ffe7a6;letter-spacing:.03em;margin:0 0 9px;animation:hintp 2.4s ease-in-out infinite;transition:opacity .35s}
 @keyframes hintp{0%,100%{text-shadow:0 0 4px rgba(255,215,120,.2)}50%{text-shadow:0 0 14px rgba(255,215,120,.95)}}
+.rev-hint{animation:none;margin:0 0 11px}
+.rev-hint .rvtip{position:relative;display:inline-block;padding:4px 14px 5px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font-size:14px;font-style:italic;font-weight:600;color:#ffe7a6;text-shadow:none;letter-spacing:.02em;
+  background:rgba(42,4,8,.72);border:1px solid rgba(217,166,46,.6);animation:pillbob 2.4s ease-in-out infinite}
+.rev-hint .rvtip::after{content:"";position:absolute;left:50%;bottom:-8px;width:5px;height:5px;margin-left:-3px;border:solid #f6d98a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+@keyframes pillbob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.rev-hint .rvtip{animation:none}}
 .rev-box{position:relative;width:min(264px,74vw);height:56px;margin:0 auto}
 .plq,.rcv{position:absolute;inset:0;border-radius:8px}
 .plq{display:flex;align-items:center;justify-content:center}
@@ -373,19 +380,29 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
   background:radial-gradient(circle at 35% 30%,#fff0ad,#d9a62e 55%,#8c5c08);box-shadow:0 0 18px 4px rgba(255,205,90,.75);color:#5e060d}
 .v3 .bud b{font-size:14px}
 </style>
-<style>/* every heading in the same Playfair Display italic as the names on page one */
-.h-script{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(36px,10.4vw,46px);line-height:1.1}
+<style>/* every heading in the same Lora italic as the names on page one */
+.h-script{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:clamp(36px,10.4vw,46px);line-height:1.1}
 @media (max-height:560px){.std .h-script{font-size:32px}}
-#cover .touch{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(36px,10.4vw,46px);line-height:1.1}
-.note .dear{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(26px,7.4vw,31px);line-height:1.15}
-.note .sig{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(19px,5.4vw,23px);line-height:1.25}
-.tl h3{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.15}
-.card h3{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.15}
-.script{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;line-height:1.1}
+#cover .touch{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:clamp(36px,10.4vw,46px);line-height:1.1}
+.note .dear{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:clamp(26px,7.4vw,31px);line-height:1.15}
+.note .sig{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:clamp(19px,5.4vw,23px);line-height:1.25}
+.tl h3{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.15}
+.card h3{font-family:"Lora",serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.15}
+.script{font-family:"Lora",serif;font-style:italic;font-weight:600;line-height:1.1}
 /* names font */
-.closing .names{font-family:"Playfair Display",serif;font-weight:600;font-style:italic;font-size:clamp(38px,10.5vw,46px);line-height:1.05}
-.copy .name{font-family:"Playfair Display",serif;font-weight:600;font-style:italic;font-size:clamp(40px,11.2vw,50px);line-height:1.1}
-.copy .amp{font-family:"Playfair Display",serif;font-weight:600;font-size:34px;line-height:1}
+.closing .names{font-family:"Lora",serif;font-weight:600;font-style:italic;font-size:clamp(38px,10.5vw,46px);line-height:1.05}
+.copy .name{font-family:"Lora",serif;font-weight:600;font-style:italic;font-size:clamp(40px,11.2vw,50px);line-height:1.1}
+.copy .amp{font-family:"Lora",serif;font-weight:600;font-size:34px;line-height:1}
+</style>
+<style>/* one typeface for the whole invitation: Lora. Sizes tuned for it. */
+.intro .copy .name{font-size:clamp(25px,7.4vw,38px)}
+.intro .copy .event{font-size:clamp(19px,5.4vw,24px)}
+.intro .copy .om{font-size:12px}
+.intro .copy .nm{font-size:clamp(20px,5.7vw,25px)}
+.intro .copy .kids{font-style:italic;font-weight:600;font-size:clamp(21px,5.9vw,26px);line-height:1.35}
+.intro .copy .dates{font-size:clamp(12px,3.4vw,15px);letter-spacing:.07em;font-variant-numeric:lining-nums}
+.intro .copy .dates small,.intro .copy .inv{font-size:clamp(13px,3.6vw,15px)}
+.env-hit ~ .open-prompt{font-size:16px}
 </style>
 </head>
 <body>
@@ -432,7 +449,7 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
     <h1 class="name wipe"><span class="pre">Mrs.</span>Kavitha Sudhindra</h1>
     <p class="inv wipe">cordially invite you &amp; your family to</p>
     <div class="rev wipe v2" id="rev">
-     <p class="rev-hint">Tap here to reveal the house name</p>
+     <p class="rev-hint"><span class="rvtip">Tap here to reveal the house name</span></p>
      <div class="rev-box">
       <div class="plq"><span class="plq-bg"></span><span class="nm"><span class="wd" id="wD"><b>D</b><i>hanvi</i></span><span class="wd" id="wJ"><b>J</b><i>ashvick</i></span><span class="fh" id="wF"><u>&nbsp;FarmHouse</u></span></span></div>
       <button class="rcv" id="rcv" type="button" aria-label="Reveal the house name"><span class="lid"></span><span class="rib h l"></span><span class="rib h r"></span>
@@ -730,7 +747,7 @@ Promise.all([
   <rect x="1" y="1" width="298" height="202" rx="3" fill="none" stroke="#e7b54a" stroke-opacity=".55" stroke-width="1"/>`;
   $("#flapFront").innerHTML = `<path d="M0 0 L150 112 L300 0Z" fill="url(#bro)"/><path d="M0 0 L150 112 L300 0Z" fill="url(#shade)"/>
   <path d="M0 0 L150 112 L300 0" fill="none" stroke="url(#gGoldH)" stroke-width="3.2"/><path d="M8 3 L150 100 L292 3" fill="none" stroke="#f6d98a" stroke-width=".9" stroke-dasharray="3 3" opacity=".8"/>
-  <g id="envSeal"><circle cx="150" cy="100" r="14" fill="url(#gGold)" stroke="#6b3e08"/><circle cx="150" cy="100" r="10.5" fill="none" stroke="#6b3e08" stroke-opacity=".45" stroke-width=".8"/><text x="150" y="104" text-anchor="middle" font-family="Gilda Display,serif" font-size="10.5" fill="#6b0a12">S&amp;K</text></g>`;
+  <g id="envSeal"><circle cx="150" cy="100" r="14" fill="url(#gGold)" stroke="#6b3e08"/><circle cx="150" cy="100" r="10.5" fill="none" stroke="#6b3e08" stroke-opacity=".45" stroke-width=".8"/><text x="150" y="104" text-anchor="middle" font-family="Lora,serif" font-size="10.5" fill="#6b0a12">S&amp;K</text></g>`;
   /* drawn point-up: the flap is turned over about its top edge, so once open its wide base lies on the envelope and the point faces the sky */
   $("#flapBack").innerHTML = `<path d="M0 112 L150 0 L300 112Z" fill="url(#lin)"/>
   <path d="M14 107 L150 14 L286 107" fill="none" stroke="#c99a35" stroke-width="1" opacity=".8"/><path d="M0 112 L150 0 L300 112" fill="none" stroke="#c99a35" stroke-width="2"/>`;
@@ -1196,10 +1213,11 @@ if (hasGsap && !reduce) {
     await wait(130);
   };
   let done = false;
+  root.querySelector(".rev-hint .rvtip").addEventListener("click", () => btn.click());
   btn.addEventListener("click", async () => {
     if (done) return; done = true;
     btn.classList.add("go"); root.style.clipPath = "none";
-    const hint = root.querySelector(".rev-hint"); hint.style.animation = "none"; hint.style.opacity = 0;
+    const hint = root.querySelector(".rev-hint"); hint.style.animation = "none"; hint.style.opacity = 0; hint.style.pointerEvents = "none"; hint.querySelector(".rvtip").style.pointerEvents = "none";
     await wait(exits[V]() - 250);
     btn.style.visibility = "hidden";
     await names();
