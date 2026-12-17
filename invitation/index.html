@@ -451,12 +451,12 @@ main{width:var(--col);margin:0 auto;position:relative;background:var(--night);bo
     <div class="rev wipe v2" id="rev">
      <p class="rev-hint"><span class="rvtip">Tap here to reveal the house name</span></p>
      <div class="rev-box">
-      <div class="plq"><span class="plq-bg"></span><span class="nm"><span class="wd" id="wD"><b>D</b><i>hanvi</i></span><span class="wd" id="wJ"><b>J</b><i>ashvick</i></span><span class="fh" id="wF"><u>&nbsp;FarmHouse</u></span></span></div>
+      <div class="plq"><span class="plq-bg"></span><span class="nm"><span class="wd" id="wD"><b>D</b><i>hanvi</i></span><span class="wd" id="wJ"><b>J</b><i>eshvick</i></span><span class="fh" id="wF"><u>&nbsp;FarmHouse</u></span></span></div>
       <button class="rcv" id="rcv" type="button" aria-label="Reveal the house name"><span class="lid"></span><span class="rib h l"></span><span class="rib h r"></span>
    <span class="bow"><svg viewBox="0 0 120 70"><defs><linearGradient id="bowG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset=".45" stop-color="#d9a62e"/><stop offset=".7" stop-color="#f8dc7e"/><stop offset="1" stop-color="#9a6a0c"/></linearGradient></defs>
    <g fill="url(#bowG)" stroke="#6b4206" stroke-width="1"><path d="M58 30C36 2 8 2 10 24s28 22 48 6z"/><path d="M62 30C84 2 112 2 110 24s-28 22-48 6z"/><path d="M55 36L30 67l15-5 7 8 10-32z"/><path d="M65 36l25 31-15-5-7 8-10-32z"/><rect x="49" y="19" width="22" height="24" rx="9"/></g></svg></span></button>
      </div>
-     <p class="kids" id="kids">Dhanvi <em>&amp;</em> Jashvick</p>
+     <p class="kids" id="kids">Dhanvi <em>&amp;</em> Jeshvick</p>
     </div>
     <div class="dates wipe">31 · 12 · 2026 &nbsp;&amp;&nbsp; 01 · 01 · 2027<small>Night Function &nbsp;·&nbsp; Main Function</small></div>
   </div>
@@ -1194,14 +1194,14 @@ if (hasGsap && !reduce) {
     await wait(250);
     await fold(D.querySelector("i"));
     await wait(450);
-    // the D steps away, so Jashvick arrives on its own
+    // the D steps away, so Jeshvick arrives on its own
     const off = go(D, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.8)" }], { duration: 280, easing: "ease" });
     await off.finished;
     D.style.display = "none";
     await pop(J);
     await wait(250);
-    // Jashvick -> J, and the D comes back beside it in the same movement
-    await fold(J.querySelector("i"));   // Jashvick finishes shrinking first, so "DJashvick" is never on screen
+    // Jeshvick -> J, and the D comes back beside it in the same movement
+    await fold(J.querySelector("i"));   // Jeshvick finishes shrinking first, so "DJeshvick" is never on screen
     off.cancel();
     D.getAnimations().forEach(a => a.cancel());
     D.style.display = "flex";
